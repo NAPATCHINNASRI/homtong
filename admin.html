@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบหลังบ้าน</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-page" class="login-container">
+        <form id="login-form" class="login-form">
+            <h2>เข้าสู่ระบบ Admin</h2>
+            <div class="form-group">
+                <input type="text" id="username" class="form-control" placeholder="ชื่อผู้ใช้" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="password" class="form-control" placeholder="รหัสผ่าน" required>
+            </div>
+            <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+            <p id="login-error" class="error-message"></p>
+        </form>
+    </div>
+
+    <div id="admin-dashboard" class="admin-container hidden">
+        <header class="admin-header">
+            <h1>ระบบหลังบ้าน</h1>
+            <button id="logout-btn" class="btn btn-danger">ออกจากระบบ</button>
+        </header>
+        <main class="admin-main">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="menu">จัดการเมนู</button>
+                <button class="tab-button" data-tab="orders">ดูคำสั่งซื้อ</button>
+            </div>
+
+            <div id="menu-tab" class="tab-content">
+                <div class="admin-card">
+                    <h2>เพิ่มเมนูใหม่</h2>
+                    <form id="add-menu-form" class="admin-form">
+                        <div class="form-group">
+                            <label for="item-name">ชื่อเมนู</label>
+                            <input type="text" id="item-name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-price">ราคา</label>
+                            <input type="number" id="item-price" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-calories">แคลอรี่</label>
+                            <input type="number" id="item-calories" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="item-ingredients">ส่วนประกอบ</label>
+                            <input type="text" id="item-ingredients" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="item-image">ลิงก์รูปภาพ</label>
+                            <input type="text" id="item-image" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-primary">บันทึกเมนู</button>
+                    </form>
+                </div>
+
+                <div class="admin-card">
+                    <h2>รายการเมนูทั้งหมด</h2>
+                    <div class="view-toggle">
+                        <button id="grid-view-btn" class="btn btn-sm">Grid View</button>
+                        <button id="list-view-btn" class="btn btn-sm active">List View</button>
+                    </div>
+                    <div id="menu-list-admin" class="menu-table-container">
+                        </div>
+                </div>
+            </div>
+
+            <div id="orders-tab" class="tab-content hidden">
+                <div class="admin-card">
+                    <h2>คำสั่งซื้อที่รอดำเนินการ</h2>
+                    <div id="orders-list-admin" class="orders-list-container">
+                        </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>แก้ไขเมนู</h2>
+            <form id="edit-menu-form" class="admin-form">
+                <input type="hidden" id="edit-item-id">
+                <div class="form-group">
+                    <label for="edit-item-name">ชื่อเมนู</label>
+                    <input type="text" id="edit-item-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-item-price">ราคา</label>
+                    <input type="number" id="edit-item-price" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-item-calories">แคลอรี่</label>
+                    <input type="number" id="edit-item-calories" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="edit-item-ingredients">ส่วนประกอบ</label>
+                    <input type="text" id="edit-item-ingredients" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="edit-item-image">ลิงก์รูปภาพ</label>
+                    <input type="text" id="edit-item-image" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">บันทึกการแก้ไข</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
