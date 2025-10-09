@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หลังบ้านกล่องปินโต</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        :root {
+            --color-primary-green: #4A7C59; /* สีเขียวหลัก */
+            --color-secondary-green: #6A997A; /* สีเขียวรอง */
+            --color-warm-bg: #FDFBF5; /* สีครีมอ่อนสำหรับพื้นหลัง */
+            --color-card-bg: #FFFFFF; /* สีขาวสำหรับพื้นหลังการ์ด */
+            --color-dark-text: #3D403A; /* สีเทาเข้มสำหรับข้อความ */
+        }
+
+        /* Override Bootstrap Colors */
+        .btn-success {
+            background-color: var(--color-primary-green);
+            border-color: var(--color-primary-green);
+        }
+        .btn-success:hover {
+            background-color: var(--color-secondary-green);
+            border-color: var(--color-secondary-green);
+        }
+        .text-success {
+            color: var(--color-primary-green) !important;
+        }
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            margin: auto;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-body {
+            background-color: var(--color-cream);
+        }
+        .login-container .card {
+             background-color: var(--color-light-cream);
+        }
+        .brand-text {
+            font-size: 48px !important; /* ปรับขนาดฟอนต์ให้ใหญ่ขึ้น */
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2); /* เพิ่มเงาให้ข้อความ */
+            color: var(--color-dark-text);
+        }
+        .section-title {
+            color: var(--color-dark-text);
+            font-weight: 600;
+        }
+        /* --- NEW: Rounded UI Styles --- */
+        .btn, .form-control, .form-select, .input-group, .card, .modal-content, .alert, .table-responsive {
+            border-radius: 0.75rem;
+        }
+        .btn {
+            border-radius: 50rem;
+        }
+        .modal-content {
+            border: none;
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+    <div class="login-container" id="login-view">
+        <div class="card p-4 shadow-lg w-100">
+            <h3 class="text-center brand-text mb-4">
+                <img src="logo.jpg" alt="กล่องปินโต Logo" style="height: 48px; margin-right: 10px;">
+                Admin Login
+            </h3>
+            <form id="login-form" autocomplete="off">
+                <div class="mb-3">
+                    <label for="adminUsername" class="form-label">ชื่อผู้ใช้ </label>
+                    <input type="text" class="form-control" id="adminUsername" required autocomplete="username">
+                </div>
+                <div class="mb-3">
+                    <label for="adminPassword" class="form-label">รหัสผ่าน</label>
+                    <input type="password" class="form-control" id="adminPassword" required autocomplete="current-password">
+                </div>
+                <div class="alert alert-danger d-none" id="login-error-message">
+                    ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
+                </div>
+                <button type="button" class="btn btn-success w-100 mt-3" id="login-submit-button">
+                    <i class="fas fa-sign-in-alt me-2"></i> เข้าสู่ระบบ
+                </button>
+            </form>
+            <a href="index.html" class="text-center mt-3 text-muted" style="font-size: 0.9em;">
+                กลับหน้าร้าน
+            </a>
+        </div>
+    </div>
+
+    <div id="admin-dashboard-view" class="d-none">
+        
+        <div class="container-fluid">
+            <div class="row min-vh-100">
+                <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar-custom sidebar collapse show">
+                    <div class="position-sticky pt-3">
+                        <h4 class="brand-text text-center mb-4">Admin Panel</h4>
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" id="dashboard-link" href="#"><i class="fas fa-chart-line me-2"></i> สรุปยอดขาย</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link active" id="menu-link" href="#"><i class="fas fa-utensils me-2"></i> จัดการเมนู</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="orders-link" href="#"><i class="fas fa-clipboard-list me-2"></i> จัดการออร์เดอร์</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="reviews-link" href="#"><i class="fas fa-star me-2"></i> จัดการรีวิว</a>
+                            </li>
+                           
+                            <li class="nav-item">
+                                <a class="nav-link" href="index.html"><i class="fas fa-home me-2"></i> กลับหน้าร้าน</a>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link btn btn-link text-danger" id="logout-btn"><i class="fas fa-sign-out-alt me-2"></i> ออกจากระบบ</button>
+                            </li>
+                             <li class="nav-item text-center mt-3 mb-2">
+                                <span class="badge bg-success"><i class="fas fa-user-circle me-1"></i> ผู้ใช้งาน: <strong id="current-username-display">Loading...</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 d-none" id="dashboard-view-content">
+                    <h1 class="section-title mb-4"><i class="fas fa-chart-pie me-2"></i> สรุปภาพรวม</h1>
+                    
+                    <!-- Summary Cards -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-success shadow">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-dollar-sign me-2"></i>ยอดขายทั้งหมด</h5>
+                                    <p class="card-text fs-4 fw-bold" id="summary-total-sales">0.00 ฿</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-primary shadow">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-box me-2"></i>จำนวนออร์เดอร์</h5>
+                                    <p class="card-text fs-4 fw-bold" id="summary-total-orders">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-dark bg-warning shadow">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-chart-bar me-2"></i>ยอดเฉลี่ยต่อออร์เดอร์</h5>
+                                    <p class="card-text fs-4 fw-bold" id="summary-avg-sale">0.00 ฿</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <canvas id="salesChart" style="width:100%;max-width:100%;max-height:400px;"></canvas>
+                </main>
+
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4" id="menu-manage-view-content">
+                    <h1 class="section-title mb-4"><i class="fas fa-edit me-2"></i> จัดการเมนูอาหาร</h1>
+
+                    <button class="btn btn-success mb-3" data-bs-toggle="modal" data-bs-target="#menuModal"><i class="fas fa-plus-circle me-2"></i> เพิ่มเมนูใหม่</button>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>รูป</th>
+                                    <th>ชื่อเมนู</th>
+                                    <th>ราคา</th>
+                                    <th>เปิด/ปิด</th>
+                                    <th>การจัดการ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menu-admin-list"></tbody>
+                        </table>
+                    </div>
+                </main>
+
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 d-none" id="orders-view-content">
+                    <h1 class="section-title mb-4"><i class="fas fa-clipboard-list me-2"></i> จัดการออร์เดอร์</h1>
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div class="alert alert-info mb-0 flex-grow-1" id="order-summary">สรุป: 0 ออร์เดอร์ที่ต้องดำเนินการ</div>
+                        <button class="btn btn-danger ms-3" id="clear-all-orders-btn"><i class="fas fa-trash-alt me-2"></i> ล้างข้อมูลทั้งหมด</button>
+                    </div>
+
+<div class="card p-3 mb-4 shadow-sm" style="background-color: var(--color-light-cream);">
+    <h5 class="card-title"><i class="fas fa-filter me-2"></i> กรองออร์เดอร์ตามสถานะ</h5>
+    <div class="row">
+        <div class="col-md-4">
+            <select class="form-select" id="status-filter">
+                <option value="All" selected>-- ทุกสถานะ --</option>
+                <option value="Pending">รอยืนยัน</option>
+                <option value="Processing">กำลังทำ</option>
+                <option value="Ready">พร้อมส่ง</option>
+                <option value="Delivered">จัดส่งแล้ว</option>
+                <option value="Cancelled">ยกเลิกแล้ว</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" id="time-filter">
+                <option value="today">วันนี้</option>
+                <option value="yesterday">เมื่อวานนี้</option>
+                <option value="all" selected>ทั้งหมด</option>
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button class="btn btn-primary w-100" id="show-summary-btn"><i class="fas fa-chart-bar me-2"></i> สรุปยอดขาย (วันนี้)</button>
+        </div>
+    </div>
+</div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover admin-table">
+                            <thead>
+                                <tr>
+                                    <th>#ID</th>
+                                    <th>ลูกค้า</th> <th>เวลาสั่งซื้อ</th>
+                                    <th>ยอดรวม</th>
+                                    <th>วิธีชำระ</th>
+                                    <th>สถานะ</th>
+                                    <th>รายละเอียด</th>
+                                </tr>
+                </thead>
+                            <tbody id="order-list-table"> 
+                            </tbody>
+                        </table>
+                    </div>
+                </main>
+
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 d-none" id="reviews-view-content">
+                    <h1 class="section-title mb-4"><i class="fas fa-star-half-alt me-2"></i> รีวิวจากลูกค้า</h1>
+                    <div id="admin-review-list" class="row row-cols-1 row-cols-lg-2 g-4">
+                        <!-- Review cards will be rendered here -->
+                    </div>
+                </main>
+                
+                <div class="modal fade" id="menuModal" tabindex="-1" aria-labelledby="menuModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-header modal-header-custom">
+                                <h5 class="modal-title" id="menuModalLabel">เพิ่ม/แก้ไข เมนู</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="menu-form">
+                                    <input type="hidden" id="menu-id">
+                                    <div class="mb-3">
+                                        <label for="menu-name" class="form-label">ชื่อเมนู</label>
+                                        <input type="text" class="form-control" id="menu-name" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6">
+                                            <label for="menu-price" class="form-label">ราคาพื้นฐาน (บาท)</label>
+                                            <input type="number" class="form-control" id="menu-price" required>
+                                        </div>
+                                        <div class="mb-3 col-md-6">
+                                            <label for="menu-category" class="form-label">หมวดหมู่หลัก</label>
+                                            <select class="form-select" id="menu-category">
+                                                <option value="ข้าวราด">ข้าวราด/ผัด</option>
+                                                <option value="ก๋วยเตี๋ยว">ก๋วยเตี๋ยว</option>
+                                                <option value="ของทานเล่น">ของทานเล่น</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                
+                                    <div class="mb-3">
+                                        <label for="menu-image" class="form-label">รูปภาพ (ชื่อไฟล์)</label>
+                                        <input type="text" class="form-control" id="menu-image" placeholder="เช่น grapao.jpg">
+                                    </div>
+                                    
+                                    <h5 class="mt-4 mb-3"><i class="fas fa-sliders-h me-2"></i> ตัวเลือกการสั่งซื้อ</h5>
+                                    <div id="options-container">
+                                    </div>
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" id="add-option-btn"><i class="fas fa-plus me-1"></i> เพิ่มกลุ่มตัวเลือก</button>
+                                    
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ยกเลิก</button>
+                                <button type="submit" class="btn btn-success" form="menu-form" id="saveMenuBtn"><i class="fas fa-save me-1"></i> บันทึกเมนู</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal fade" id="orderDetailModal" tabindex="-1" aria-labelledby="orderDetailModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header modal-header-custom">
+                                <h5 class="modal-title" id="orderDetailModalLabel">รายละเอียดคำสั่งซื้อ #<span id="detail-order-id"></span></h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body" id="detail-order-items">
+                            </div>
+                            <div id="detail-slip-info" class="modal-body pt-0 d-none">
+                                <hr>
+                                <h6><i class="fas fa-receipt me-2"></i>หลักฐานการชำระเงิน:</h6>
+                                <a id="slip-image-link" href="#" target="_blank" title="คลิกเพื่อดูภาพเต็ม">
+                                    <img id="slip-image-thumbnail" src="" alt="Payment Slip" class="img-thumbnail" style="max-width: 100%; max-height: 250px; object-fit: contain;">
+                                </a>
+                            </div>
+                            <div class="modal-footer d-block">
+                                <p class="text-end fw-bold">ยอดสุทธิ: <span id="detail-order-total"></span> ฿</p>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+    
+                                <button type="button" class="btn btn-warning" id="update-status-btn">เปลี่ยนสถานะเป็น 'กำลังทำ'</button>
+    
+                                <button type="button" class="btn btn-info ms-2" id="print-order-btn">
+                                    <i class="fas fa-print me-1"></i> พิมพ์สลิป
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script> 
+    <script src="admin.js"></script> 
+    <script src="data.js"></script> 
+    <script src="admin.js"></script> 
+    <audio id="new-order-sound" src="./notification.mp3" preload="auto"></audio>
+</body>
+</html>

@@ -1,0 +1,141 @@
+/* style.css - โทนสีหลัก: ครีม & เขียว */
+
+:root {
+    /* โทนสีครีม (Cream Tones) */
+    --color-cream: #FAF0E6;      /* สีพื้นหลังอ่อน (Off-White/Beige) */
+    --color-light-cream: #FFF8E1; /* สีพื้นหลัง Card/Modal (Warm White) */
+    
+    /* โทนสีเขียว (Green Tones) */
+    --color-green: #556B2F;      /* สีเน้นเข้ม (Olive Green) - ใช้สำหรับปุ่มหลัก, ข้อความแบรนด์ */
+    --color-light-green: #8FBC8F; /* สีเน้นอ่อน (Sea Green) - ใช้สำหรับ Header/Border */
+    --color-success: #4CAF50;    /* สีเขียวมาตรฐานของ Bootstrap (สำหรับปุ่มสำเร็จ) */
+
+    /* สีตัวอักษร */
+    --color-text: #333;
+}
+
+/* Base Styles & Font */
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-text);
+}
+
+.brand-text {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-white) !important;
+}
+
+.section-title {
+    color: var(--color-white);
+    font-weight: 600;
+    padding-bottom: 5px;
+    border-bottom: 2px solid var(--color-light-green);
+    display: inline-block;
+}
+
+/* Navigation & Headers (ปรับให้ใช้โทนเขียวอ่อน) */
+#main-nav {
+    background-color: var(--color-light-cream) !important;
+    border-bottom: 2px solid var(--color-light-green);
+}
+
+.modal-header-custom {
+    background-color: var(--color-light-green);
+    color: white;
+    border-bottom: 1px solid var(--color-green);
+}
+
+/* Buttons (ใช้สีเขียวหลัก) */
+.btn-success {
+    background-color: var(--color-green);
+    border-color: var(--color-green);
+    transition: background-color 0.3s;
+}
+
+.btn-success:hover {
+    background-color: #6B8E23; 
+    border-color: #6B8E23;
+}
+
+.btn-outline-success {
+    color: var(--color-green);
+    border-color: var(--color-green);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--color-green);
+    color: white;
+}
+
+/* Cards & Menu Items */
+.card-custom {
+    border-radius: 10px;
+    border: 1px solid var(--color-light-green);
+    background-color: var(--color-light-cream);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.menu-img {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Admin Specific Styles */
+.admin-body {
+    background-color: var(--color-cream);
+}
+
+.sidebar-custom {
+    background-color: var(--color-light-cream);
+    border-right: 1px solid var(--color-light-green);
+}
+
+/* style.css - การปรับปรุง Card เมนูให้ทันสมัย */
+
+:root {
+    /* (ตรวจสอบว่ามีตัวแปรสีเหล่านี้อยู่) */
+    --color-green: #556B2F;      
+    --color-light-cream: #FFF8E1; 
+    --color-text: #333;
+}
+
+.card-custom {
+    /* ปรับปรุง Card ให้ดูดีขึ้น */
+    border: none; /* ลบเส้นขอบมาตรฐานของ Bootstrap */
+    border-radius: 15px; /* ขอบมนมากขึ้น */
+    background-color: var(--color-light-cream);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* เพิ่มเงาที่คมชัด */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* เพิ่มการเคลื่อนไหวเมื่อวางเมาส์ */
+}
+
+.card-custom:hover {
+    /* เอฟเฟกต์เมื่อวางเมาส์ (ดูโดดเด่นขึ้น) */
+    transform: translateY(-5px); /* เลื่อนขึ้นเล็กน้อย */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2); /* เงาเข้มขึ้น */
+}
+
+.menu-img {
+    height: 200px; /* เพิ่มความสูงของรูปภาพเล็กน้อย */
+    object-fit: cover;
+    border-radius: 15px 15px 0 0; /* ทำขอบมนเฉพาะด้านบน */
+}
+
+/* ตำแหน่งราคากับปุ่ม */
+.price-and-order-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.price-display {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-green); /* ราคาเป็นสีเขียวหลัก */
+    margin: 0;
+}
